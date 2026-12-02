@@ -47,18 +47,6 @@ interface EventSeed {
 
 const EVENTS: EventSeed[] = [
   {
-    id: "ev-streak",
-    title: "Your streak",
-    message:
-      "Congratulations, you used TOME 3 times this week, you're on a streak! See how to get your status to Gold",
-    href: "/projects/build-pipeline/tome",
-    entity: "build-pipeline",
-    days: 0.01,
-    category: "status_update",
-    action: "updated",
-    actor: "TOME",
-  },
-  {
     id: "ev-impressions",
     title: "Overview",
     message: "Your update got 5 impressions. Learn more",

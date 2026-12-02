@@ -1,14 +1,10 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 
-import { WelcomeAvatar } from "@/components/projects/WelcomeAvatar";
-import { readWelcome, WELCOME_EVENT, type WelcomeProfile } from "@/components/projects/welcome";
-import { medalById } from "@/components/tome/medals";
-import { MedalArt } from "@/components/tome/marks";
-import { isReader, personByHandle, READER_EMAIL, type Person, type SpaceRole } from "@/components/tome/people";
+import { personByHandle, type Person, type SpaceRole } from "@/components/tome/people";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,20 +14,6 @@ import { cn } from "@/lib/utils";
  * each space. The reader's own portrait and motto, when they chose one,
  * stand in for Avery, who is the person this prototype signs in as.
  */
-
-const YOU = READER_EMAIL;
-
-function ReaderTitle({ handle }: { handle: string }) {
-  const [role, setRole] = useState("");
-  useEffect(() => {
-    const load = () => setRole(isReader(handle) ? (readWelcome()?.role ?? "") : "");
-    load();
-    window.addEventListener(WELCOME_EVENT, load);
-    return () => window.removeEventListener(WELCOME_EVENT, load);
-  }, [handle]);
-  if (!role) return null;
-  return <span className="font-normal text-muted-foreground"> · {role}</span>;
-}
 
 function initials(name: string): string {
   const letters = name
@@ -78,26 +60,12 @@ export function UserCard({
   /** Under a title, the card starts closed and opens on the name. */
   collapsible?: boolean;
 }) {
-  const [welcome, setWelcome] = useState<WelcomeProfile | null>(null);
-
-  useEffect(() => {
-    const load = () => setWelcome(readWelcome());
-    load();
-    window.addEventListener(WELCOME_EVENT, load);
-    return () => window.removeEventListener(WELCOME_EVENT, load);
-  }, []);
-
-  const yours = person.email === YOU && welcome;
-  const avatar = yours && welcome.avatar ? welcome.avatar : person.avatar;
-  const motto = yours && welcome.motto ? welcome.motto : person.motto;
-  const medal = person.medal ? medalById(person.medal) : null;
+  const motto = person.motto;
   const owners = person.roles.filter((role) => role.role === "Owner");
   const members = person.roles.filter((role) => role.role === "Member");
   const [open, setOpen] = useState(!collapsible);
 
-  const portrait = avatar ? (
-    <WelcomeAvatar id={avatar} photo={yours ? welcome.photo : null} className="h-8 w-8 shrink-0" />
-  ) : (
+  const portrait = (
     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-[10px] font-semibold text-primary">
       {initials(person.name)}
     </span>
@@ -128,13 +96,6 @@ export function UserCard({
           <span className="min-w-0 flex-1 truncate text-sm">
             <span className="text-muted-foreground">{label ? `${label} ` : ""}</span>
             <span className="font-medium">{person.name}</span>
-            <ReaderTitle handle={person.email || person.name} />
-            {medal ? (
-              <span className="ml-1.5 inline-flex items-center gap-1 align-middle text-xs text-muted-foreground">
-                <MedalArt tier={medal.id} className="inline h-4 w-3.5" />
-                {medal.label}
-              </span>
-            ) : null}
           </span>
           <ChevronDown className={cn("h-4 w-4 shrink-0 text-muted-foreground", open && "rotate-180")} />
         </button>
@@ -155,13 +116,6 @@ export function UserCard({
         <span className="min-w-0">
           <span className="block truncate text-sm font-semibold text-foreground">
             {person.name}
-            <ReaderTitle handle={person.email || person.name} />
-            {medal ? (
-              <span className="ml-1.5 inline-flex items-center gap-1 align-middle text-xs font-medium text-muted-foreground">
-                <MedalArt tier={medal.id} className="h-5 w-4" />
-                {medal.label}
-              </span>
-            ) : null}
           </span>
         </span>
       </div>

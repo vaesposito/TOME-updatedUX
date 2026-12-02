@@ -4,7 +4,6 @@ import { fireEvent, render, screen } from "@testing-library/react";
 
 import { creditFor } from "../people";
 import { UserCardButton } from "../UserCard";
-import { saveWelcome, WELCOME_KEY } from "@/components/projects/welcome";
 
 describe("a person's card", () => {
   it("credits the editor, and the owner when the agent wrote the page", () => {
@@ -25,13 +24,5 @@ describe("a person's card", () => {
     expect(screen.getByText("The quiet ones need a name")).toBeInTheDocument();
     expect(screen.getByText(/Noted the quiet onboarding project/)).toBeInTheDocument();
     expect(screen.getByText(/Incident response/)).toBeInTheDocument();
-  });
-
-  it("shows the role the reader wrote, beside their name", () => {
-    window.localStorage.removeItem(WELCOME_KEY);
-    saveWelcome({ avatar: "rune", motto: "Ship it", role: "Build lead" });
-    render(<UserCardButton handle="Avery Quinn">Avery Quinn</UserCardButton>);
-    fireEvent.click(screen.getByRole("button", { name: "Avery Quinn" }));
-    expect(screen.getByText(/Build lead/)).toBeInTheDocument();
   });
 });

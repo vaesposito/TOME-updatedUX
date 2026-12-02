@@ -2,7 +2,6 @@ import { AGENT_TOUR } from "@/components/tour/agent-tour";
 import { DIGEST_TOUR } from "@/components/tour/digest-tour";
 import { EDITING_TOUR } from "@/components/tour/editing-tour";
 import { GENERAL_TOUR } from "@/components/tour/general-tour";
-import { HEARTBEAT_TOUR } from "@/components/tour/heartbeat-tour";
 import { LINKING_TOUR } from "@/components/tour/linking-tour";
 import { NOTIFICATION_TOUR } from "@/components/tour/notification-tour";
 import { SECTIONS_TOUR } from "@/components/tour/sections-tour";
@@ -35,13 +34,6 @@ export const TOUR_CATEGORIES: readonly { id: TourCategory; label: string }[] = [
  * The rest are ordered roughly by how soon someone needs them.
  */
 export const TOURS: readonly Tour[] = [
-  {
-    id: "heartbeat",
-    category: "start",
-    name: "Heartbeat",
-    blurb: "The look, the role, the medal, and answering a notification.",
-    steps: HEARTBEAT_TOUR,
-  },
   {
     id: "general",
     category: "start",

@@ -92,7 +92,7 @@ describe("the tour chooser", () => {
     await user.click(screen.getByRole("button", { name: /take a tour/i }));
     await user.click(screen.getByRole("button", { name: "the first tour" }));
 
-    expect(started).toEqual(["heartbeat"]);
+    expect(started).toEqual(["general"]);
   });
 
   it("lets its host prepare the page first", async () => {

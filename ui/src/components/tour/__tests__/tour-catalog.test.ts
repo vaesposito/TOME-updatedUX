@@ -12,7 +12,6 @@ import { findTour, TOUR_CATEGORIES, TOURS } from "../tour-catalog";
 describe("the catalogue", () => {
   it("offers each walkthrough, with something to show", () => {
     expect(TOURS.map((tour) => tour.id)).toEqual([
-      "heartbeat",
       "general",
       "sections",
       "sources",

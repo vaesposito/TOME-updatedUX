@@ -18,7 +18,7 @@ function projectIngest(subject: TourSubject): string | null {
 /**
  * Function, then subject, then project, inside the creation flow.
  *
- * Add subject opens the flow on the function the subject is filed under.
+ * The first step opens Add subject and rings the function field.
  * Continue shows the sources that a run writes into the subject's pages.
  * Add project opens the same flow for a project. A link places a page in
  * that project, and an ingest writes the project's own sources into it.
@@ -28,24 +28,23 @@ function projectIngest(subject: TourSubject): string | null {
 export const FUNCTIONS_TOUR: readonly TourStep[] = [
   {
     id: "function",
-    anchor: "hub-function",
-    waitingAnchor: "hub-tab-functions",
-    hint: "Open By function. The first function is the team this walk starts from.",
+    anchor: "create-function",
+    waitingAnchor: "hub-add-subject",
+    opens: ["hub-add-subject"],
+    hint: "Choose Add subject. The function is the first field in the flow.",
     route: () => "/projects?tab=functions",
     title: "First, the function",
     body:
-      "By function reads the organisation as Function → Category → Subject. A function is the team. The categories under it divide the knowledge that team keeps. A subject is filed under one of these when you make it.",
+      "Add subject opens the creation flow on this field. The function is where the subject is filed. Pick one that already exists, or name a new one: it exists once the subject is filed under it.",
   },
   {
     id: "subject",
-    anchor: "create-function",
-    waitingAnchor: "create-kind",
+    anchor: "create-kind",
     opens: ["hub-add-subject"],
-    hint: "Choose Add subject. The flow opens on the function this subject is filed under.",
     route: () => "/projects?tab=functions",
-    title: "Then a subject, in the creation flow",
+    title: "Then a subject",
     body:
-      "Add subject opens this flow. The function is where the subject is filed, and a subject is what the flow makes. The sources on the next step are what a run reads, and the run writes them into the subject's pages — the knowledge TOME keeps.",
+      "The type is a subject, which is what this flow makes. The sources on the next step are what a run reads, and the run writes them into the subject's pages — the knowledge TOME keeps.",
   },
   {
     id: "sources",

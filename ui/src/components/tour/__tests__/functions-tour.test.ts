@@ -32,7 +32,9 @@ describe("the functions walkthrough", () => {
 
   it("opens the creation flow, then links a page and shows ingest on the project", () => {
     expect(step("function").route?.(NOTHING)).toBe("/projects?tab=functions");
-    expect(step("subject").route?.(NOTHING)).toBe("/projects?tab=functions");
+    expect(step("function").opens).toEqual(["hub-add-subject"]);
+    expect(step("function").anchor).toBe("create-function");
+    expect(step("subject").anchor).toBe("create-kind");
     expect(step("subject").opens).toEqual(["hub-add-subject"]);
     expect(step("sources").opens).toEqual(["hub-add-subject", "create-next"]);
     expect(step("project").route?.(NOTHING)).toBe("/projects");

@@ -1,5 +1,6 @@
 "use client";
 
+import { ChristmasSnow } from "@/components/season/ChristmasDecor";
 import { AppHeader } from "@/components/layout/AppHeader";
 import {
   ApplicationNavigationDrawer,
@@ -35,7 +36,8 @@ export function AppLayoutClient({
       initialCollapsed={initialNavigationCollapsed}
     >
       <HeaderBreadcrumbSlotProvider>
-        <div className="app-shell-canvas flex h-dvh overflow-hidden bg-background noise-overlay">
+        <div className="app-shell-canvas relative isolate flex h-dvh overflow-hidden bg-background noise-overlay">
+          <ChristmasSnow />
           <ApplicationNavigationRail />
           <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             <AppHeader />

@@ -9,7 +9,7 @@ import { isOnHeaderDialogEditor } from "@/components/layout/GuardedNavigationLin
 import { ReleaseUpgradeDialog } from "@/components/release/ReleaseUpgradeDialog";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { SeasonButton } from "@/components/season/SeasonButton";
-import { ChristmasLights, ChristmasSnow } from "@/components/season/ChristmasDecor";
+import { ChristmasLights } from "@/components/season/ChristmasDecor";
 import { SettingsPanel } from "@/components/settings-panel";
 import { UnsavedChangesDialog } from "@/components/shared/UnsavedChangesDialog";
 import { ReportProblemDialog } from "@/components/ticket/ReportProblemDialog";
@@ -288,7 +288,6 @@ export function AppHeader() {
   return (
     <>
     <header className="relative z-50 flex h-14 shrink-0 items-center gap-2 bg-card/50 px-3 backdrop-blur-xl sm:px-4">
-      <ChristmasSnow />
       <ChristmasLights />
       <div className="flex min-w-0 shrink-0 items-center gap-1">
         <ApplicationNavigationMenuButton />

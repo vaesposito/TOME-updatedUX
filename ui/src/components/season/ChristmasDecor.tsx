@@ -69,13 +69,13 @@ export function ChristmasLights() {
   );
 }
 
-/** Snow across the page. It holds still when motion is reduced. */
+/** Snow across the page, behind the header and the work. */
 export function ChristmasSnow() {
   if (useSeason() !== "christmas") return null;
   return (
     <div
       data-testid="christmas-snow"
-      className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       aria-hidden="true"
     >
       {FLAKES.map((flake) => (

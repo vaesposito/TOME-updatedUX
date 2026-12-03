@@ -17,6 +17,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ToastProvider } from "@/components/ui/toast";
 import { ApplicationNavigationProvider } from "@/components/layout/ApplicationNavigationContext";
 import { HeaderBreadcrumbSlotProvider } from "@/components/layout/HeaderBreadcrumbSlot";
+import { ChristmasSnow } from "@/components/season/ChristmasDecor";
 import { AppHeader } from "@/components/layout/AppHeader";
 import {
   ApplicationNavigationDrawer,
@@ -178,7 +179,8 @@ export function PrototypeShell({ children }: { children: React.ReactNode }) {
                   is client-rendered anyway, and the theme is already settled
                   by the head script before this mounts. */}
               <React.Suspense fallback={null}>
-                <div className="app-shell-canvas flex h-dvh overflow-hidden bg-background noise-overlay">
+                <div className="app-shell-canvas relative isolate flex h-dvh overflow-hidden bg-background noise-overlay">
+                  <ChristmasSnow />
                   <ApplicationNavigationRail />
                   <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
                     <AppHeader />

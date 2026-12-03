@@ -764,6 +764,22 @@ html[data-navigation-pending="true"] * {
   }
 }
 
+@keyframes tome-snow {
+  from { transform: translate3d(0, -12%, 0); }
+  to { transform: translate3d(10px, 105vh, 0); }
+}
+
+.tome-snowflake {
+  animation: tome-snow var(--snow-duration, 16s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tome-snowflake {
+    animation: none;
+  }
+}
+
 /* Shimmer loading effect */
 .shimmer {
   background: linear-gradient(

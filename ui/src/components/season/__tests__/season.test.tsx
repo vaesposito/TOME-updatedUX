@@ -3,6 +3,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
 import { WelcomeAvatar } from "@/components/projects/WelcomeAvatar";
+import { ChristmasLights, ChristmasSnow } from "@/components/season/ChristmasDecor";
 import { SeasonButton } from "@/components/season/SeasonButton";
 import { readSeason, SEASON_KEY, writeSeason } from "@/components/season/season";
 
@@ -28,6 +29,8 @@ describe("the seasonal look", () => {
       <>
         <SeasonButton />
         <WelcomeAvatar id="rune" className="h-8 w-8" />
+        <ChristmasLights />
+        <ChristmasSnow />
       </>,
     );
 
@@ -36,6 +39,8 @@ describe("the seasonal look", () => {
       "true",
     );
     expect(screen.getByTestId("season-hat")).toBeInTheDocument();
+    expect(screen.getByTestId("christmas-lights")).toBeInTheDocument();
+    expect(screen.getByTestId("christmas-snow")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Christmas look on" }));
 
@@ -44,5 +49,7 @@ describe("the seasonal look", () => {
       "false",
     );
     expect(screen.queryByTestId("season-hat")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("christmas-lights")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("christmas-snow")).not.toBeInTheDocument();
   });
 });

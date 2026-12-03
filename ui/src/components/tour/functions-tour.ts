@@ -3,8 +3,7 @@ import type { TourStep, TourSubject } from "@/components/tour/tour";
 const NO_PAGE =
   "This step needs a page in a subject, and there is not one to borrow yet.";
 
-const NO_T3 =
-  "This step needs a project (a T3), and there is not one here yet.";
+const NO_T3 = "This step needs a project, and there is not one here yet.";
 
 function subjectPage(subject: TourSubject): string | null {
   if (!subject.subjectSlug || !subject.subjectPagePath) return null;
@@ -12,8 +11,8 @@ function subjectPage(subject: TourSubject): string | null {
   return `/projects/${subject.subjectSlug}/tome/wiki/${path}`;
 }
 
-function projectRelated(subject: TourSubject): string | null {
-  return subject.t3Slug ? `/projects/${subject.t3Slug}/tome/related` : null;
+function projectIngest(subject: TourSubject): string | null {
+  return subject.t3Slug ? `/projects/${subject.t3Slug}/tome/ingest` : null;
 }
 
 /**
@@ -21,10 +20,10 @@ function projectRelated(subject: TourSubject): string | null {
  *
  * Add subject opens the flow on the function the subject is filed under.
  * Continue shows the sources that a run writes into the subject's pages.
- * Add project opens the same flow for a project. A page tagged to that
- * project is what carries the subject's knowledge across. The tour opens
- * the flow and the tag control. It does not create a space, start a run,
- * or save a tag.
+ * Add project opens the same flow for a project. A link places a page in
+ * that project, and an ingest writes the project's own sources into it.
+ * The tour opens the flow and the link control. It leaves Run ingest
+ * unpressed, and it does not create a space or save a link.
  */
 export const FUNCTIONS_TOUR: readonly TourStep[] = [
   {
@@ -66,27 +65,27 @@ export const FUNCTIONS_TOUR: readonly TourStep[] = [
     route: () => "/projects",
     title: "Then the project",
     body:
-      "Add project opens the same flow on the other axis. A project keeps its own pages from the sources selected in that flow. A subject's knowledge reaches this project when a page is tagged to it.",
+      "Add project opens the same flow on the other axis. A project is populated two ways: a link brings in a page written elsewhere, and an ingest writes the sources selected here into its own pages.",
   },
   {
-    id: "tag",
+    id: "link",
     anchor: "page-tags",
     waitingAnchor: "page-edit",
     opens: ["page-edit", "page-tags"],
     hint: "Choose Edit. Connect to a space sits with the page's own details.",
     route: subjectPage,
     unavailable: NO_PAGE,
-    title: "Tag the page to populate the T3",
+    title: "Link a page into the project",
     body:
-      "Connect to a space and choose the project. The page stays in the subject, where the sources wrote it, and the tag also places it in that T3. For one passage, type # in the editor and pick the project there.",
+      "Connect to a space and choose the project. The page stays in the subject, where the sources wrote it, and the link also places it in the project, including what that project's agent can read. For one passage, type # in the editor and pick the project there.",
   },
   {
-    id: "landed",
-    anchor: "space-related-list",
-    route: projectRelated,
+    id: "ingest",
+    anchor: "ingest-run",
+    route: projectIngest,
     unavailable: NO_T3,
-    title: "The tagged page is now in the project",
+    title: "Ingest fills the project from its sources",
     body:
-      "Related content is the list of pages tagged toward this T3. They were generated on the subject from its sources. The tag is how they populate the project, including the knowledge its agent can read.",
+      "Run ingest reads every source selected for this project and writes those pages here. A link brings in a page from a subject. An ingest fills the project from its own sources.",
   },
 ];

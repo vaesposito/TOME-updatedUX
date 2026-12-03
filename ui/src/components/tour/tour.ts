@@ -28,6 +28,7 @@ export type TourAnchor =
   | "hub-mcp"
   | "hub-tab-projects"
   | "hub-tab-functions"
+  | "hub-function"
   | "hub-tab-overview"
   | "hub-tab-digest"
   | "hub-add-subject"
@@ -110,6 +111,14 @@ export interface TourSubject {
   bhagSlug?: string | null;
   areaSlug?: string | null;
   t3Slug?: string | null;
+  /**
+   * A subject on the function axis, and a page in it.
+   *
+   * The project steps borrow a project. A subject is a different record, so
+   * the functions walkthrough looks one up on its own.
+   */
+  subjectSlug?: string | null;
+  subjectPagePath?: string | null;
 }
 
 export interface TourStep {

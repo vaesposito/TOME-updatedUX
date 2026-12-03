@@ -527,9 +527,10 @@ async function readableSlugs(): Promise<string[]> {
 async function lookUpSubject(preferred: string | null): Promise<TourSubject> {
   // Both at once: they are independent, and asking one after the other put
   // two round trips in front of the first step of three of the tours.
-  const [followed, readable] = await Promise.all([
+  const [followed, readable, subject] = await Promise.all([
     followedSlugs(),
     readableSlugs(),
+    subjectOf(),
   ]);
   const slugs = [
     ...new Set([...(preferred ? [preferred] : []), ...followed, ...readable]),
@@ -552,6 +553,7 @@ async function lookUpSubject(preferred: string | null): Promise<TourSubject> {
         slug,
         pagePath: pages[found] as string,
         otherSlug: besides(slug),
+        ...subject,
         ...(await placeOf(slug)),
       };
     }
@@ -563,8 +565,29 @@ async function lookUpSubject(preferred: string | null): Promise<TourSubject> {
     slug: only,
     pagePath: null,
     otherSlug: besides(only),
+    ...subject,
     ...(only ? await placeOf(only) : { bhagSlug: null, areaSlug: null, t3Slug: null }),
   };
+}
+
+/** A subject the functions walkthrough can open, and a page inside it. */
+async function subjectOf(): Promise<{
+  subjectSlug: string | null;
+  subjectPagePath: string | null;
+}> {
+  const empty = { subjectSlug: null, subjectPagePath: null };
+  try {
+    const response = await fetch("/api/projects?type=subject", { cache: "no-store" });
+    if (!response.ok) return empty;
+    const body = await response.json();
+    const projects: Array<{ slug?: string; type?: string }> = body?.data?.projects ?? [];
+    const slug =
+      projects.find((project) => project.slug && project.type === "subject")?.slug ?? null;
+    if (!slug) return empty;
+    return { subjectSlug: slug, subjectPagePath: await firstPage(slug) };
+  } catch {
+    return empty;
+  }
 }
 
 /** The first non-empty string in a label list, which is how a parent is stored. */

@@ -95,6 +95,7 @@ export function HubGroup({
   action,
   before,
   overlay,
+  dataTour,
   className,
   onDragOver,
   onDrop,
@@ -115,6 +116,8 @@ export function HubGroup({
   before?: React.ReactNode;
   /** Drawn over the group whether it is open or closed, such as a drop line. */
   overlay?: React.ReactNode;
+  /** A walkthrough anchor, on the name. */
+  dataTour?: string;
   className?: string;
   onDragOver?: React.DragEventHandler<HTMLDivElement>;
   onDrop?: React.DragEventHandler<HTMLDivElement>;
@@ -175,6 +178,7 @@ export function HubGroup({
         ) : (
           <button
             type="button"
+            data-tour={dataTour}
             onClick={toggle}
             className={cn("min-w-0 truncate text-left", labelClassName)}
           >

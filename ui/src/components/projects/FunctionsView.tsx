@@ -170,10 +170,11 @@ export function FunctionsView({
           they are given the same delay to open. */}
       <TooltipProvider>
         <div className="space-y-8">
-          {active.map(({ fn, categories, loose }) => (
+          {active.map(({ fn, categories, loose }, index) => (
             <FunctionGroup
               key={fn.id}
               fn={fn}
+              tourAnchor={index === 0 ? "hub-function" : undefined}
               // The subjects under it, counted once: the whole of what the
               // function keeps, rather than how many groups it keeps them in.
               count={
@@ -209,15 +210,19 @@ function FunctionGroup({
   count,
   categories,
   loose,
+  tourAnchor,
 }: {
   fn: OrgFunction;
   count: number;
   categories: { category: FunctionCategory; subjects: EnrichedProject[] }[];
   loose: EnrichedProject[];
+  /** Set on the first function, which the walkthrough points at. */
+  tourAnchor?: string;
 }) {
   return (
     <HubGroup
       name={fn.name}
+      dataTour={tourAnchor}
       /* A function has no space of its own to open, so unlike a BHAG its
          name does what the row does rather than leading somewhere. */
       labelClassName="text-sm font-semibold text-primary"

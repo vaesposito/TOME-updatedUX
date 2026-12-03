@@ -1,6 +1,7 @@
 import { AGENT_TOUR } from "@/components/tour/agent-tour";
 import { DIGEST_TOUR } from "@/components/tour/digest-tour";
 import { EDITING_TOUR } from "@/components/tour/editing-tour";
+import { FUNCTIONS_TOUR } from "@/components/tour/functions-tour";
 import { GENERAL_TOUR } from "@/components/tour/general-tour";
 import { LINKING_TOUR } from "@/components/tour/linking-tour";
 import { NOTIFICATION_TOUR } from "@/components/tour/notification-tour";
@@ -40,6 +41,13 @@ export const TOURS: readonly Tour[] = [
     name: "Getting around",
     blurb: "How little there is, both ways of reading it, and what a space holds.",
     steps: GENERAL_TOUR,
+  },
+  {
+    id: "functions",
+    category: "project",
+    name: "Functions",
+    blurb: "A function, then a subject, then a project, and how a tag fills a T3.",
+    steps: FUNCTIONS_TOUR,
   },
   {
     id: "sections",

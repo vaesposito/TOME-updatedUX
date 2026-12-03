@@ -13,6 +13,7 @@ describe("the catalogue", () => {
   it("offers each walkthrough, with something to show", () => {
     expect(TOURS.map((tour) => tour.id)).toEqual([
       "general",
+      "functions",
       "sections",
       "sources",
       "editing",

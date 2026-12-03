@@ -11,19 +11,3 @@ export function SantaHat() {
     </g>
   );
 }
-
-/** Leaves and berries, drawn to sit beside the hat. */
-export function Holly() {
-  return (
-    <g>
-      <ellipse cx="16" cy="26" rx="16" ry="8" fill="#1F6B3A" transform="rotate(-32 16 26)" />
-      <ellipse cx="40" cy="26" rx="16" ry="8" fill="#2F8A4E" transform="rotate(32 40 26)" />
-      <ellipse cx="22" cy="22" rx="10" ry="5" fill="#3D9A62" transform="rotate(-20 22 22)" />
-      <ellipse cx="34" cy="22" rx="10" ry="5" fill="#46A86C" transform="rotate(18 34 22)" />
-      <circle cx="28" cy="30" r="4.2" fill="#E23B4A" />
-      <circle cx="20" cy="34" r="3.2" fill="#C4384A" />
-      <circle cx="36" cy="34" r="3.4" fill="#E23B4A" />
-      <circle cx="28" cy="36" r="2.6" fill="#F0717C" />
-    </g>
-  );
-}

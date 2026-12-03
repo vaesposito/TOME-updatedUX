@@ -3,7 +3,6 @@
 import Image from "next/image";
 
 import { SantaHat } from "@/components/season/SantaHat";
-import { ChristmasSprig } from "@/components/season/ChristmasDecor";
 import { useSeason } from "@/components/season/use-season";
 import { config } from "@/lib/config";
 
@@ -40,7 +39,6 @@ export function SeasonalLogo({
           <SantaHat />
         </svg>
       ) : null}
-      <ChristmasSprig className="pointer-events-none absolute -bottom-1 -right-1 h-5 w-6" />
     </span>
   );
 }

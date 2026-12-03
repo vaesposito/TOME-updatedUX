@@ -1,6 +1,5 @@
 "use client";
 
-import { Holly } from "@/components/season/SantaHat";
 import { useSeason } from "@/components/season/use-season";
 
 const BULB_COLORS = ["#E23B4A", "#3D9A62", "#F6D7A2", "#7EB6FF"] as const;
@@ -53,7 +52,7 @@ export function ChristmasLights() {
       className="pointer-events-none absolute inset-x-0 -bottom-1.5 z-40 h-4"
       aria-hidden="true"
     >
-      <div className="absolute inset-x-3 top-0 h-px bg-[#2C4A32]" />
+      <div className="absolute inset-x-3 top-0 h-px bg-foreground/25" />
       <div className="flex h-full items-start justify-between px-3">
         {Array.from({ length: 22 }, (_, index) => {
           const color = BULB_COLORS[index % BULB_COLORS.length];
@@ -97,20 +96,5 @@ export function ChristmasSnow() {
         </span>
       ))}
     </div>
-  );
-}
-
-/** A sprig for a corner of the header or the mark. */
-export function ChristmasSprig({ className }: { className?: string }) {
-  if (useSeason() !== "christmas") return null;
-  return (
-    <svg
-      viewBox="0 0 64 48"
-      data-testid="christmas-sprig"
-      className={className}
-      aria-hidden="true"
-    >
-      <Holly />
-    </svg>
   );
 }

@@ -38,6 +38,7 @@ describe("the seasonal look", () => {
       "aria-pressed",
       "true",
     );
+    expect(screen.getByRole("button", { name: "Christmas look on" })).toHaveTextContent("Christmas");
     expect(screen.getByTestId("season-hat")).toBeInTheDocument();
     expect(screen.getByTestId("christmas-lights")).toBeInTheDocument();
     expect(screen.getByTestId("christmas-snow")).toBeInTheDocument();

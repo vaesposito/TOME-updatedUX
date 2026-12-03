@@ -78,9 +78,9 @@ export const FUNCTIONS_TOUR: readonly TourStep[] = [
     anchor: "project-home",
     route: projectHome,
     unavailable: NO_T3,
-    title: "Then the project, which is the T3",
+    title: "Then the project",
     body:
-      "On the other axis the levels are BHAG → Area → Project. The project is the T3. It keeps its own pages from its own sources. A subject's knowledge reaches this project when a page is tagged to it.",
+      "On the other axis the levels are BHAG → Area → Project. A project keeps its own pages from its own sources. A subject's knowledge reaches this project when a page is tagged to it.",
   },
   {
     id: "tag",

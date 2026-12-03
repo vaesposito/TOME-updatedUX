@@ -30,13 +30,13 @@ describe("the functions walkthrough", () => {
     ]);
   });
 
-  it("opens the subject from its sources and shows the tag on its page", () => {
+  it("opens the creation flow, then shows the tag on a subject's page", () => {
     expect(step("function").route?.(NOTHING)).toBe("/projects?tab=functions");
-    expect(step("subject").route?.(PLACED)).toBe("/projects/incident-response/tome");
-    expect(step("sources").route?.(PLACED)).toBe(
-      "/projects/incident-response/tome/settings?tab=sources",
-    );
-    expect(step("project").route?.(PLACED)).toBe("/projects/build-pipeline/tome");
+    expect(step("subject").route?.(NOTHING)).toBe("/projects?tab=functions");
+    expect(step("subject").opens).toEqual(["hub-add-subject"]);
+    expect(step("sources").opens).toEqual(["hub-add-subject", "create-next"]);
+    expect(step("project").route?.(NOTHING)).toBe("/projects");
+    expect(step("project").opens).toEqual(["hub-create"]);
     expect(step("tag").route?.(PLACED)).toBe(
       "/projects/incident-response/tome/wiki/overview.md",
     );
@@ -44,11 +44,9 @@ describe("the functions walkthrough", () => {
     expect(step("tag").opens).toEqual(["page-edit", "page-tags"]);
   });
 
-  it("says what is missing when there is no subject and no project", () => {
-    expect(step("subject").route?.(NOTHING)).toBeNull();
-    expect(step("subject").unavailable).toMatch(/subject/);
-    expect(step("project").route?.(NOTHING)).toBeNull();
+  it("says what is missing when there is no page and no project", () => {
     expect(step("tag").route?.(NOTHING)).toBeNull();
-    expect(step("sources").opens).toBeUndefined();
+    expect(step("landed").route?.(NOTHING)).toBeNull();
+    expect(step("sources").anchor).toBe("create-sources");
   });
 });

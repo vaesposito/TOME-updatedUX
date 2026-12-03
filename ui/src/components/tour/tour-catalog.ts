@@ -46,7 +46,7 @@ export const TOURS: readonly Tour[] = [
     id: "functions",
     category: "project",
     name: "Functions",
-    blurb: "A function, then a subject, then a project, and how a tag fills a T3.",
+    blurb: "The creation flow: a function, a subject, a project, and how a tag fills a T3.",
     steps: FUNCTIONS_TOUR,
   },
   {

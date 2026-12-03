@@ -48,6 +48,7 @@ import {
   type SpacePlacement,
 } from "@/lib/projects/space-creation";
 import { describeSchedule } from "@/lib/tome/auto-ingest/schedule-presets";
+import { TOUR_STATE_KEY } from "@/components/tour/tour";
 import { cn } from "@/lib/utils";
 import type { ProjectDocument } from "@/types/projects";
 
@@ -93,6 +94,18 @@ const SOURCE_KINDS: { kind: SourceKind; label: string; provider: string; hint: s
     hint: "Document or library",
   },
 ];
+
+/** Whether the functions walkthrough is the tour currently open. */
+function creationPreview(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const raw = window.sessionStorage.getItem(TOUR_STATE_KEY);
+    if (!raw) return false;
+    return (JSON.parse(raw) as { tour?: string }).tour === "functions";
+  } catch {
+    return false;
+  }
+}
 
 const STEPS = [
   { title: "General", blurb: "What it is, and what it is called." },
@@ -344,12 +357,25 @@ export function SpaceCreationFlow({
     return results;
   }
 
-  const canContinue = stepIndex !== 0 || Boolean(draft.name.trim() && draft.teamSlug);
+  const named = Boolean(draft.name.trim() && draft.teamSlug);
   const onLastStep = stepIndex === STEPS.length - 1;
+  // The functions walkthrough opens this flow and moves to Connect sources
+  // without a name, so the reader can see the step. Creating still needs one.
+  const preview = creationPreview();
+  const canContinue = onLastStep
+    ? preview
+      ? named
+      : true
+    : stepIndex !== 0 || named || preview;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent ref={setContent} className="max-w-xl">
+      <DialogContent
+        ref={setContent}
+        className="max-w-xl"
+        data-tour="create-flow"
+        dismissTour="create-dismiss"
+      >
         <DialogHeader>
           <DialogTitle>{outcomes ? "Created" : step.title}</DialogTitle>
           <DialogDescription>
@@ -400,6 +426,7 @@ export function SpaceCreationFlow({
             {stepIndex > 0 && !outcomes && (
               <Button
                 variant="ghost"
+                data-tour="create-back"
                 disabled={saving}
                 onClick={() => setStepIndex(stepIndex - 1)}
               >
@@ -426,6 +453,8 @@ export function SpaceCreationFlow({
                   </Button>
                 )}
                 <Button
+                  data-tour={onLastStep ? undefined : "create-next"}
+                  data-tour-undo={onLastStep ? undefined : "create-back"}
                   disabled={!canContinue || saving}
                   onClick={() => (onLastStep ? void create() : setStepIndex(stepIndex + 1))}
                 >
@@ -522,7 +551,7 @@ function GeneralStep({
 
   return (
     <div className="space-y-4">
-      <div className="space-y-1">
+      <div className="space-y-1" data-tour="create-kind">
         <Label htmlFor="space-type">Type</Label>
         {kinds.length > 1 ? (
           <Select
@@ -666,7 +695,7 @@ function Placement({
 
     return (
       <div className="space-y-4">
-        <div className="space-y-1">
+        <div className="space-y-1" data-tour="create-function">
           <Label htmlFor="space-function">Function</Label>
           <LabelComboBox
             id="space-function"
@@ -772,7 +801,7 @@ function SourcesStep({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-tour="create-sources">
       <div className="space-y-1">
         <Label htmlFor="source-kind">Add a source</Label>
         <div className="flex gap-2">

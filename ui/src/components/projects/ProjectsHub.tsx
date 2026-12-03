@@ -942,6 +942,7 @@ export function ProjectsHub() {
             size="sm"
             className="h-8 gap-1.5"
             data-tour="hub-create"
+            data-tour-undo="create-dismiss"
             onClick={() => setCreating(true)}
           >
             <Plus className="h-3.5 w-3.5" />

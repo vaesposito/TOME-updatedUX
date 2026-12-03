@@ -1,23 +1,10 @@
 import type { TourStep, TourSubject } from "@/components/tour/tour";
 
-const NO_SUBJECT =
-  "This step needs a subject, and there is not one yet.";
-
 const NO_PAGE =
   "This step needs a page in a subject, and there is not one to borrow yet.";
 
 const NO_T3 =
   "This step needs a project (a T3), and there is not one here yet.";
-
-function subjectHome(subject: TourSubject): string | null {
-  return subject.subjectSlug ? `/projects/${subject.subjectSlug}/tome` : null;
-}
-
-function subjectSources(subject: TourSubject): string | null {
-  return subject.subjectSlug
-    ? `/projects/${subject.subjectSlug}/tome/settings?tab=sources`
-    : null;
-}
 
 function subjectPage(subject: TourSubject): string | null {
   if (!subject.subjectSlug || !subject.subjectPagePath) return null;
@@ -25,22 +12,19 @@ function subjectPage(subject: TourSubject): string | null {
   return `/projects/${subject.subjectSlug}/tome/wiki/${path}`;
 }
 
-function projectHome(subject: TourSubject): string | null {
-  return subject.t3Slug ? `/projects/${subject.t3Slug}/tome` : null;
-}
-
 function projectRelated(subject: TourSubject): string | null {
   return subject.t3Slug ? `/projects/${subject.t3Slug}/tome/related` : null;
 }
 
 /**
- * Function, then subject, then project.
+ * Function, then subject, then project, inside the creation flow.
  *
- * A subject is filled by the sources selected for it. A run writes those
- * into its pages, which is the knowledge TOME keeps. A T3 receives that
- * knowledge when a page is tagged to the project. The tour opens the tag
- * control and then the project's related content. It does not start a run,
- * and it does not save a tag.
+ * Add subject opens the flow on the function the subject is filed under.
+ * Continue shows the sources that a run writes into the subject's pages.
+ * Add project opens the same flow for a project. A page tagged to that
+ * project is what carries the subject's knowledge across. The tour opens
+ * the flow and the tag control. It does not create a space, start a run,
+ * or save a tag.
  */
 export const FUNCTIONS_TOUR: readonly TourStep[] = [
   {
@@ -51,36 +35,38 @@ export const FUNCTIONS_TOUR: readonly TourStep[] = [
     route: () => "/projects?tab=functions",
     title: "First, the function",
     body:
-      "By function reads the organisation as Function → Category → Subject. A function is the team. The categories under it divide the knowledge that team keeps. The catalogue's projects are a different list.",
+      "By function reads the organisation as Function → Category → Subject. A function is the team. The categories under it divide the knowledge that team keeps. A subject is filed under one of these when you make it.",
   },
   {
     id: "subject",
-    anchor: "project-home",
-    route: subjectHome,
-    unavailable: NO_SUBJECT,
-    title: "Then a subject, which holds the knowledge",
+    anchor: "create-function",
+    waitingAnchor: "create-kind",
+    opens: ["hub-add-subject"],
+    hint: "Choose Add subject. The flow opens on the function this subject is filed under.",
+    route: () => "/projects?tab=functions",
+    title: "Then a subject, in the creation flow",
     body:
-      "A subject is a space on this axis. Home is the knowledge TOME keeps for it: the pages a run writes from the sources selected for this subject.",
+      "Add subject opens this flow. The function is where the subject is filed, and a subject is what the flow makes. The sources on the next step are what a run reads, and the run writes them into the subject's pages — the knowledge TOME keeps.",
   },
   {
     id: "sources",
-    anchor: "sources-connect",
-    waitingAnchor: "sources-tab",
-    hint: "Open Settings, then Sources. That is where the subject chooses what it reads.",
-    route: subjectSources,
-    unavailable: NO_SUBJECT,
+    anchor: "create-sources",
+    waitingAnchor: "create-next",
+    opens: ["hub-add-subject", "create-next"],
+    hint: "Choose Continue. Connect sources is where this subject chooses what it reads.",
+    route: () => "/projects?tab=functions",
     title: "The selected sources are what gets written",
     body:
-      "A repository, a wiki space, or a room. Attaching one records it here. The next run reads the sources you selected and writes them into this subject's pages. A source left unattached is not in the knowledge.",
+      "A repository, a wiki space, or a room. What you add here is what the next run writes into this subject. A source left off this list is left out of the knowledge.",
   },
   {
     id: "project",
-    anchor: "project-home",
-    route: projectHome,
-    unavailable: NO_T3,
+    anchor: "create-kind",
+    opens: ["hub-create"],
+    route: () => "/projects",
     title: "Then the project",
     body:
-      "On the other axis the levels are BHAG → Area → Project. A project keeps its own pages from its own sources. A subject's knowledge reaches this project when a page is tagged to it.",
+      "Add project opens the same flow on the other axis. A project keeps its own pages from the sources selected in that flow. A subject's knowledge reaches this project when a page is tagged to it.",
   },
   {
     id: "tag",

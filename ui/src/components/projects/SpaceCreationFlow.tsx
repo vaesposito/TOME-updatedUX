@@ -107,6 +107,18 @@ function creationPreview(): boolean {
   }
 }
 
+/**
+ * Keep the flow open while that walkthrough is reading it.
+ *
+ * The walkthrough's card is drawn outside the dialog, and a dialog treats a
+ * press out there as leaving. The card is how the reader moves between the
+ * function, the subject, and the sources, so that press has to leave the
+ * flow where it is.
+ */
+function keepOpenForTour(event: { preventDefault: () => void }): void {
+  if (creationPreview()) event.preventDefault();
+}
+
 const STEPS = [
   { title: "General", blurb: "What it is, and what it is called." },
   { title: "Connect sources", blurb: "What it reads, and how often." },
@@ -375,6 +387,9 @@ export function SpaceCreationFlow({
         className="max-w-xl"
         data-tour="create-flow"
         dismissTour="create-dismiss"
+        onPointerDownOutside={keepOpenForTour}
+        onFocusOutside={keepOpenForTour}
+        onInteractOutside={keepOpenForTour}
       >
         <DialogHeader>
           <DialogTitle>{outcomes ? "Created" : step.title}</DialogTitle>

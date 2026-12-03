@@ -44,6 +44,7 @@ import { useKbTabGates } from "@/hooks/use-kb-tab-gates";
 import { useAdminTabGates } from "@/hooks/useAdminTabGates";
 import { KNOWLEDGE_NAV_ITEMS } from "@/components/rag/KnowledgeSidebar";
 import { PERSONAL_SETTINGS_ROUTES } from "@/components/settings/settings-routes";
+import { SeasonalLogo } from "@/components/season/SeasonalLogo";
 import { config,getLogoFilterClass } from "@/lib/config";
 import {
   applyTopNavConfig,
@@ -73,7 +74,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useSession } from "next-auth/react";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import React from "react";
 
@@ -714,13 +714,9 @@ function ApplicationBrand({
       href="/"
       onClick={applicationNavigation?.closeMobileNavigation}
     >
-      <Image
-        alt=""
-        aria-hidden="true"
-        className={cn("h-12 w-auto",getLogoFilterClass(config.logoStyle))}
+      <SeasonalLogo
+        className={cn("h-12 w-auto", getLogoFilterClass(config.logoStyle))}
         height={48}
-        src={config.logoUrl}
-        unoptimized
         width={48}
       />
       {!collapsed ? (
@@ -819,13 +815,9 @@ export function MobileApplicationBrand(): React.ReactElement {
       className="brand-link flex min-w-0 items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring xl:hidden"
       href="/"
     >
-      <Image
-        alt=""
-        aria-hidden="true"
-        className={cn("h-9 w-auto",getLogoFilterClass(config.logoStyle))}
+      <SeasonalLogo
+        className={cn("h-9 w-auto", getLogoFilterClass(config.logoStyle))}
         height={36}
-        src={config.logoUrl}
-        unoptimized
         width={36}
       />
       <span className="brand-lockup relative hidden min-w-0 sm:inline-block">

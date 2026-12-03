@@ -8,6 +8,7 @@ import { ApplicationNavigationSearchTrigger } from "@/components/layout/Applicat
 import { isOnHeaderDialogEditor } from "@/components/layout/GuardedNavigationLink";
 import { ReleaseUpgradeDialog } from "@/components/release/ReleaseUpgradeDialog";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { SeasonButton } from "@/components/season/SeasonButton";
 import { SettingsPanel } from "@/components/settings-panel";
 import { UnsavedChangesDialog } from "@/components/shared/UnsavedChangesDialog";
 import { ReportProblemDialog } from "@/components/ticket/ReportProblemDialog";
@@ -504,6 +505,7 @@ export function AppHeader() {
               </a>
             </Button>
           )}
+          <SeasonButton />
           <NotificationBell enabled={Boolean(session) || noAuthConfigured} />
           <UserMenu />
         </div>

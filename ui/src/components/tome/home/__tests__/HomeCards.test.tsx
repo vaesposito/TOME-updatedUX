@@ -378,24 +378,11 @@ describe("HomeTeam", () => {
     expect(screen.queryByText("member")).not.toBeInTheDocument();
   });
 
-  it("says who can edit and how many are listening", async () => {
+  it("says who can edit", async () => {
     answer(roster);
     render(<HomeTeam slug="example-project" settingsHref="/settings" />);
     expect(await screen.findByText("Platform Guild can edit")).toBeInTheDocument();
-    expect(screen.getByText("1 person is following")).toBeInTheDocument();
-  });
-
-  it("shows who is following when the count is rested on", async () => {
-    answer({
-      ...roster,
-      watchers: 6,
-      followers: [
-        { name: "Jordan Bell", email: "jordan.bell@example.com", since: "June" },
-      ],
-    });
-    render(<HomeTeam slug="example-project" settingsHref="/settings" />);
-    fireEvent.focus(await screen.findByRole("button", { name: "6 people are following" }));
-    expect(screen.getByText("Jordan Bell")).toBeInTheDocument();
+    expect(screen.queryByText(/following/)).not.toBeInTheDocument();
   });
 
   it("reports an unowned space rather than an empty list", async () => {

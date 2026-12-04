@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, ShieldCheck, Users, WifiOff } from "lucide-react";
+import { ShieldCheck, Users, WifiOff } from "lucide-react";
 import * as React from "react";
 
 import {
@@ -9,11 +9,9 @@ import {
   HomeSkeleton,
   HomeTextLink,
   homeAction,
-  homeLinkClass,
 } from "@/components/tome/home/HomeCard";
 import { WelcomeAvatar } from "@/components/projects/WelcomeAvatar";
 import { readWelcome, WELCOME_EVENT } from "@/components/projects/welcome";
-import { NameHover } from "@/components/tome/NameHover";
 import { isReader, personByHandle } from "@/components/tome/people";
 import { UserCardButton } from "@/components/tome/UserCard";
 import type { ChildRow } from "@/components/tome/home/HomeChildren";
@@ -25,8 +23,7 @@ import { cn } from "@/lib/utils";
  * On a project: the roster of the owning team, which is also the set of
  * people who can read it — so this doubles as the answer to "who can see
  * this". The data steward is called out because that is the one person or
- * team who can change it, and watchers are counted because being entitled to
- * a space and actually following it are different things.
+ * team who can change it.
  *
  * On a BHAG or an Area a roster is the wrong answer: nobody is a member of a
  * goal. The question there is who to go to about anything underneath it, so
@@ -275,33 +272,6 @@ export function HomeTeam({
                   : "No data steward assigned"}
               </span>
             </p>
-            <div className="flex items-start gap-1.5">
-              <Eye className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="min-w-0 flex-1">
-                {roster.watchers > 0 && (roster.followers?.length ?? 0) > 0 ? (
-                  <NameHover names={roster.followers?.map((follower) => follower.name) ?? []}>
-                    <button
-                      type="button"
-                      data-tour="home-followers"
-                      className={cn(
-                        "truncate border-0 bg-transparent p-0 text-left font-[inherit]",
-                        homeLinkClass,
-                      )}
-                    >
-                      {roster.watchers === 1
-                        ? "1 person is following"
-                        : `${roster.watchers} people are following`}
-                    </button>
-                  </NameHover>
-                ) : (
-                  <span className="truncate">
-                    {roster.watchers === 1
-                      ? "1 person is following"
-                      : `${roster.watchers} people are following`}
-                  </span>
-                )}
-              </span>
-            </div>
           </div>
         ) : undefined
       }
